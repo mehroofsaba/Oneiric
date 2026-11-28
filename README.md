@@ -17,3 +17,11 @@ Oneiric is a personal journaling application built around the idea of having a p
 ## How Oneiric Works
 
 Oneiric provides a private space where users can record their thoughts and revisit their experiences. Users can manage their journal entries, organize favorites, and explore their journaling activity through mood history and statistics.
+
+## Tech Stack
+
+Oneiric is built using:
+
+- **Language:** Java
+- **Backend Framework:** Spring Boot
+- **Database:** MySQL
