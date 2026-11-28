@@ -22,16 +22,36 @@ Oneiric provides a private space where users can record their thoughts and revis
 
 Oneiric is built using:
 
-- **Language:** Java
+- **Language:** Java 17
 - **Backend Framework:** Spring Boot
+- **Frontend:** Thymeleaf, HTML, CSS, JavaScript
 - **Database:** MySQL
+- **Data Persistence:** Spring Data JPA, Hibernate
+- **Security:** Spring Security
+- **HTML Parsing:** Jsoup
+- **Build Tool:** Apache Maven
 
+## Project Structure
+
+The project follows a standard Spring Boot application structure:
+
+```text
 Oneiric/
 ├── src/
 │   ├── main/
 │   │   ├── java/
+│   │   │   └── com/oneiric/oneiric/
+│   │   │       ├── controller/
+│   │   │       ├── model/
+│   │   │       ├── repository/
+│   │   │       ├── service/
+│   │   │       └── config/
 │   │   └── resources/
+│   │       ├── static/
+│   │       ├── templates/
+│   │       └── application.properties
 │   └── test/
+├── uploads/
 ├── pom.xml
 └── README.md
 
