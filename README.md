@@ -34,3 +34,57 @@ Oneiric/
 │   └── test/
 ├── pom.xml
 └── README.md
+
+## Installation and Setup
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Java 17 or later
+- Apache Maven
+- MySQL Server
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mehroofsaba/Oneiric.git
+cd Oneiric
+```
+
+### 2. Create the database
+
+Open MySQL and execute:
+
+```sql
+CREATE DATABASE oneiric;
+```
+
+### 3. Configure database credentials
+
+The application uses environment variables for its database configuration:
+
+- `MYSQLHOST` — MySQL host
+- `MYSQLPORT` — MySQL port
+- `MYSQLDATABASE` — Database name
+- `MYSQLUSER` — MySQL username
+- `MYSQLPASSWORD` — MySQL password
+
+Configure these variables with your local MySQL credentials before starting the application.
+
+### 4. Run the application
+
+From the project root, execute:
+
+```bash
+mvn spring-boot:run
+```
+
+### 5. Open Oneiric
+
+Once the application starts, visit:
+
+```text
+http://localhost:8080
+```
