@@ -410,9 +410,70 @@
     <div class="content-wrap">
 
         <div th:if="${moodEntries == null or #lists.isEmpty(moodEntries)}" class="empty">
-            <svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
-            <p>No mood data yet for the last 30 days.</p>
-        </div>
+
+    <!-- Little mood cloud illustration -->
+    <svg class="empty-illustration"
+         viewBox="0 0 180 150"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="A little cloud waiting for your moods">
+
+        <!-- Decorative sparkles -->
+        <path class="sparkle" d="M32 32 L35 40 L43 43 L35 46 L32 54 L29 46 L21 43 L29 40 Z"/>
+        <path class="sparkle" d="M145 25 L148 32 L155 35 L148 38 L145 45 L142 38 L135 35 L142 32 Z"/>
+        <circle class="sparkle" cx="52" cy="78" r="2.5"/>
+        <circle class="sparkle" cx="130" cy="72" r="2"/>
+        <circle class="sparkle" cx="118" cy="120" r="2.5"/>
+
+        <!-- Floating tiny hearts -->
+        <path class="sparkle" d="M145 95 C139 88 130 96 145 108 C160 96 151 88 145 95Z"/>
+
+        <!-- Main cloud -->
+        <path class="cloud"
+              d="M48 103
+                 C33 103 25 92 29 80
+                 C32 69 42 64 53 66
+                 C56 48 72 38 89 43
+                 C103 46 110 58 110 69
+                 C128 64 143 77 142 91
+                 C141 103 131 109 117 109
+                 L48 109 Z"/>
+
+        <!-- Happy little face -->
+        <path class="face"
+              d="M70 78 Q73 83 76 78
+                 M96 78 Q99 83 102 78
+                 M78 91 Q86 100 94 91"/>
+
+        <!-- Small blush -->
+        <circle cx="64" cy="88" r="5" fill="var(--accent)" opacity="0.2"/>
+        <circle cx="108" cy="88" r="5" fill="var(--accent)" opacity="0.2"/>
+
+        <!-- Little floating journal -->
+        <rect x="113" y="111" width="28" height="22"
+              rx="4" fill="var(--bg-tertiary)"
+              stroke="var(--accent)" stroke-width="1.2"/>
+        <path d="M120 117 H134 M120 122 H131 M120 127 H129"
+              stroke="var(--accent)" stroke-width="1.2"
+              stroke-linecap="round" opacity="0.8"/>
+
+    </svg>
+
+    <h2>oops u haven't shared your mood yet</h2>
+
+    <p>
+        Every feeling deserves a little space.
+        Start writing about your day and let your mood story unfold here.
+    </p>
+
+    <a href="/entries/new" class="empty-cta">
+        make some moods
+        <svg viewBox="0 0 24 24">
+            <path d="M5 12h14 M13 6l6 6-6 6"/>
+        </svg>
+    </a>
+
+</div>
 
         <div th:if="${moodEntries != null and !#lists.isEmpty(moodEntries)}">
 
