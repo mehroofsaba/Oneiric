@@ -173,104 +173,207 @@
         }
         .content-wrap { max-width: 800px; margin: 0 auto; }
 
-        .empty {
-    margin: 65px auto 30px;
-    padding: 45px 25px;
-    max-width: 520px;
-    text-align: center;
-    color: var(--text-muted);
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-accent);
-    border-radius: 18px;
-    transition: background 0.3s ease, border-color 0.3s ease;
+/* ---------- Dream Empty State ---------- */
+
+.empty {
+    position: relative;
+    overflow: hidden;
+    margin: 40px auto;
+    min-height: 65vh;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 20% 25%,
+            color-mix(in srgb, var(--accent) 18%, transparent) 0%,
+            transparent 35%),
+
+        radial-gradient(circle at 80% 30%,
+            color-mix(in srgb, var(--accent) 12%, transparent) 0%,
+            transparent 42%),
+
+        radial-gradient(circle at 50% 85%,
+            color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+            transparent 40%),
+
+        linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--bg) 92%, black),
+            var(--bg)
+        );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid var(--border);
 }
 
-.empty-illustration {
-    width: 170px;
-    height: 145px;
-    display: block;
-    margin: 0 auto 22px;
-    overflow: visible;
+
+/* soft floating glow */
+
+.empty::before{
+
+    content:"";
+
+    position:absolute;
+    inset:-25%;
+
+    background:
+
+        radial-gradient(circle,
+            color-mix(in srgb,var(--accent) 18%,transparent),
+            transparent 65%);
+
+    filter:blur(90px);
+
+    animation:
+        drift 18s ease-in-out infinite;
 }
 
-.empty-illustration .cloud {
-    fill: var(--bg-tertiary);
-    stroke: var(--accent);
-    stroke-width: 1.2;
+
+/* stars */
+
+.empty::after{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background-image:
+
+        radial-gradient(circle,var(--accent) 1px,transparent 1.5px);
+
+    background-size:95px 95px;
+
+    opacity:.18;
+
+    animation:
+        twinkle 7s ease-in-out infinite alternate;
 }
 
-.empty-illustration .face {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.8;
-    stroke-linecap: round;
+
+
+.empty-card{
+
+    position:relative;
+    z-index:2;
+
+    width:min(540px,88%);
+
+    padding:48px;
+
+    border-radius:24px;
+
+    background:
+        color-mix(in srgb,var(--panel) 88%,transparent);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid var(--border);
+
+    text-align:center;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.22);
 }
 
-.empty-illustration .sparkle {
-    fill: var(--accent);
-    opacity: 0.75;
+
+.empty-card h2{
+
+    color:var(--text);
+
+    font-size:2rem;
+
+    font-weight:500;
+
+    margin-bottom:16px;
+
+    letter-spacing:.5px;
 }
 
-.empty h2 {
-    color: var(--text);
-    font-size: 1.35rem;
-    font-weight: normal;
-    letter-spacing: 0.03rem;
-    margin-bottom: 12px;
+
+.empty-card p{
+
+    color:var(--text-muted);
+
+    line-height:1.9;
+
+    margin-bottom:34px;
+
+    font-size:.95rem;
 }
 
-.empty p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    line-height: 1.8;
-    max-width: 340px;
-    margin: 0 auto 25px;
+
+.write-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:14px 28px;
+
+    border-radius:999px;
+
+    text-decoration:none;
+
+    color:var(--bg);
+
+    background:var(--accent);
+
+    transition:.28s;
 }
 
-.empty-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 12px 24px;
-    border-radius: 24px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-    color: var(--bg);
-    text-decoration: none;
-    font-family: Georgia, serif;
-    font-size: 0.88rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+.write-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 35%,transparent);
 }
 
-.empty-cta:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 18px var(--accent-dim);
+
+
+@keyframes drift{
+
+    0%{transform:translate(-3%,0);}
+    50%{transform:translate(4%,-4%);}
+    100%{transform:translate(-3%,0);}
+
 }
 
-.empty-cta svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
+@keyframes twinkle{
+
+    from{opacity:.08;}
+
+    to{opacity:.24;}
+
 }
 
-@media (max-width: 600px) {
-    .empty {
-        margin-top: 40px;
-        padding: 35px 18px;
-    }
 
-    .empty-illustration {
-        width: 145px;
-        height: 125px;
-    }
+@media(max-width:700px){
 
-    .empty h2 {
-        font-size: 1.15rem;
-    }
+.empty{
+
+    min-height:55vh;
+
 }
 
+.empty-card{
+
+    padding:32px 24px;
+
+}
+
+.empty-card h2{
+
+    font-size:1.6rem;
+
+}
+
+}
+        
         .mood-strip {
             display: flex;
             flex-wrap: wrap;
@@ -409,72 +512,28 @@
 
     <div class="content-wrap">
 
-        <div th:if="${moodEntries == null or #lists.isEmpty(moodEntries)}" class="empty">
+        <div th:if="${moodEntries == null or #lists.isEmpty(moodEntries)}"
+     class="empty">
 
-    <!-- Little mood cloud illustration -->
-    <svg class="empty-illustration"
-         viewBox="0 0 180 150"
-         xmlns="http://www.w3.org/2000/svg"
-         role="img"
-         aria-label="A little cloud waiting for your moods">
+    <div class="empty-card">
 
-        <!-- Decorative sparkles -->
-        <path class="sparkle" d="M32 32 L35 40 L43 43 L35 46 L32 54 L29 46 L21 43 L29 40 Z"/>
-        <path class="sparkle" d="M145 25 L148 32 L155 35 L148 38 L145 45 L142 38 L135 35 L142 32 Z"/>
-        <circle class="sparkle" cx="52" cy="78" r="2.5"/>
-        <circle class="sparkle" cx="130" cy="72" r="2"/>
-        <circle class="sparkle" cx="118" cy="120" r="2.5"/>
+        <h2>The silence isn't empty.</h2>
 
-        <!-- Floating tiny hearts -->
-        <path class="sparkle" d="M145 95 C139 88 130 96 145 108 C160 96 151 88 145 95Z"/>
+        <p>
+            Every memory begins with a single page.
+            Your mood history will bloom as you continue
+            your journaling journey.
+        </p>
 
-        <!-- Main cloud -->
-        <path class="cloud"
-              d="M48 103
-                 C33 103 25 92 29 80
-                 C32 69 42 64 53 66
-                 C56 48 72 38 89 43
-                 C103 46 110 58 110 69
-                 C128 64 143 77 142 91
-                 C141 103 131 109 117 109
-                 L48 109 Z"/>
+        <a href="/entries/new" class="write-btn">
 
-        <!-- Happy little face -->
-        <path class="face"
-              d="M70 78 Q73 83 76 78
-                 M96 78 Q99 83 102 78
-                 M78 91 Q86 100 94 91"/>
+            🕮 Write
 
-        <!-- Small blush -->
-        <circle cx="64" cy="88" r="5" fill="var(--accent)" opacity="0.2"/>
-        <circle cx="108" cy="88" r="5" fill="var(--accent)" opacity="0.2"/>
+        </a>
 
-        <!-- Little floating journal -->
-        <rect x="113" y="111" width="28" height="22"
-              rx="4" fill="var(--bg-tertiary)"
-              stroke="var(--accent)" stroke-width="1.2"/>
-        <path d="M120 117 H134 M120 122 H131 M120 127 H129"
-              stroke="var(--accent)" stroke-width="1.2"
-              stroke-linecap="round" opacity="0.8"/>
-
-    </svg>
-
-    <h2>oops u haven't shared your mood yet</h2>
-
-    <p>
-        Every feeling deserves a little space.
-        Start writing about your day and let your mood story unfold here.
-    </p>
-
-    <a href="/entries/new" class="empty-cta">
-        make some moods
-        <svg viewBox="0 0 24 24">
-            <path d="M5 12h14 M13 6l6 6-6 6"/>
-        </svg>
-    </a>
+    </div>
 
 </div>
-
         <div th:if="${moodEntries != null and !#lists.isEmpty(moodEntries)}">
 
             <div class="legend">
