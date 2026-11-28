@@ -25,3 +25,12 @@ Oneiric is built using:
 - **Language:** Java
 - **Backend Framework:** Spring Boot
 - **Database:** MySQL
+
+Oneiric/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│   └── test/
+├── pom.xml
+└── README.md
