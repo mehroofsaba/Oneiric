@@ -477,6 +477,21 @@
             .mood-dot-wrap { width: 28px; }
             .mood-dot { width: 16px; height: 16px; }
         }
+@media (prefers-reduced-motion: reduce) {
+    .empty::before,
+    .empty::after {
+        animation: none;
+    }
+
+    .write-btn {
+        transition: none;
+    }
+
+    .write-btn:hover {
+        transform: none;
+    }
+}
+        
     </style>
 </head>
 <body>
