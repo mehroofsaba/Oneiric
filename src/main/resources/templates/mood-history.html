@@ -175,38 +175,39 @@
 
 /* ---------- Dream Empty State ---------- */
 
-.empty {
-    position: relative;
-    overflow: hidden;
-    margin: 40px auto;
-    min-height: 65vh;
-    border-radius: 22px;
-    background:
-        radial-gradient(circle at 20% 25%,
-            color-mix(in srgb, var(--accent) 18%, transparent) 0%,
-            transparent 35%),
+.empty{
+    position:relative;
+    overflow:hidden;
 
-        radial-gradient(circle at 80% 30%,
-            color-mix(in srgb, var(--accent) 12%, transparent) 0%,
-            transparent 42%),
-
-        radial-gradient(circle at 50% 85%,
-            color-mix(in srgb, var(--accent) 10%, transparent) 0%,
-            transparent 40%),
-
-        linear-gradient(
-            180deg,
-            color-mix(in srgb, var(--bg) 92%, black),
-            var(--bg)
-        );
+    min-height:72vh;
 
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
 
-    border:1px solid var(--border);
+    border-radius:26px;
+
+    isolation:isolate;
+
+    background:
+        radial-gradient(circle at 50% 15%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.30),
+            transparent 24%),
+
+        radial-gradient(circle at 25% 65%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.18),
+            transparent 28%),
+
+        radial-gradient(circle at 80% 60%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.22),
+            transparent 32%),
+
+        linear-gradient(
+            to bottom,
+            var(--bg-secondary),
+            var(--bg)
+        );
 }
-
 
 /* soft floating glow */
 
@@ -215,20 +216,30 @@
     content:"";
 
     position:absolute;
-    inset:-25%;
+    inset:-20%;
 
     background:
 
-        radial-gradient(circle,
-            color-mix(in srgb,var(--accent) 18%,transparent),
-            transparent 65%);
+        radial-gradient(circle at 20% 35%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.18),
+            transparent 20%),
 
-    filter:blur(90px);
+        radial-gradient(circle at 70% 20%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.16),
+            transparent 18%),
 
-    animation:
-        drift 18s ease-in-out infinite;
+        radial-gradient(circle at 85% 80%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.18),
+            transparent 24%),
+
+        radial-gradient(circle at 35% 82%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.15),
+            transparent 24%);
+
+    filter:blur(55px);
+
+    animation:cloudFloat 34s ease-in-out infinite;
 }
-
 
 /* stars */
 
@@ -241,102 +252,105 @@
 
     background-image:
 
-        radial-gradient(circle,var(--accent) 1px,transparent 1.5px);
+        radial-gradient(circle,var(--star-color) .9px,transparent 1.4px),
 
-    background-size:95px 95px;
+        radial-gradient(circle,var(--star-color) .6px,transparent 1.2px);
 
-    opacity:.18;
+    background-size:
 
-    animation:
-        twinkle 7s ease-in-out infinite alternate;
+        130px 130px,
+
+        80px 80px;
+
+    background-position:
+
+        0 0,
+
+        40px 50px;
+
+    opacity:.35;
+
+    animation:twinkle 5s ease-in-out infinite alternate;
+
 }
 
-
-
-.empty-card{
+.empty-content{
 
     position:relative;
-    z-index:2;
 
-    width:min(540px,88%);
+    z-index:5;
 
-    padding:48px;
-
-    border-radius:24px;
-
-    background: color-mix(
-    in srgb,
-    var(--bg-secondary) 88%,
-    transparent
-);
-
-    backdrop-filter:blur(14px);
-
-    border:1px solid var(--border);
+    max-width:620px;
 
     text-align:center;
 
-    box-shadow:
-        0 30px 80px rgba(0,0,0,.22);
+    padding:40px;
+
 }
 
+.empty-content h2{
 
-.empty-card h2{
+    font-size:3rem;
+
+    font-weight:400;
+
+    margin-bottom:22px;
 
     color:var(--text);
 
-    font-size:2rem;
+    text-shadow:0 0 35px rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.45);
 
-    font-weight:500;
-
-    margin-bottom:16px;
-
-    letter-spacing:.5px;
 }
 
+.empty-content p{
 
-.empty-card p{
+    font-size:1.1rem;
+
+    line-height:2;
 
     color:var(--text-muted);
 
-    line-height:1.9;
+    max-width:520px;
 
-    margin-bottom:34px;
+    margin:auto;
 
-    font-size:.95rem;
 }
 
-
 .write-btn{
+
+    margin-top:38px;
 
     display:inline-flex;
 
     align-items:center;
 
-    gap:10px;
+    gap:12px;
 
-    padding:14px 28px;
+    padding:16px 34px;
 
     border-radius:999px;
 
     text-decoration:none;
 
-    color:var(--bg);
+    background:transparent;
 
-    background:var(--accent);
+    color:var(--accent);
 
-    transition:.28s;
+    border:1px solid var(--accent);
+
+    transition:.35s;
+
 }
-
 
 .write-btn:hover{
 
-    transform:translateY(-4px);
+    background:var(--accent);
 
-    box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 35%,transparent);
+    color:var(--bg);
+
+    transform:translateY(-3px);
+
 }
-
-
 
 @keyframes drift{
 
@@ -530,23 +544,21 @@
 
     <div class="content-wrap">
 
-        <div th:if="${moodEntries == null or #lists.isEmpty(moodEntries)}"
-     class="empty">
+       <div
+    th:if="${moodEntries == null or #lists.isEmpty(moodEntries)}"
+    class="empty">
 
-    <div class="empty-card">
+    <div class="empty-content">
 
         <h2>The silence isn't empty.</h2>
 
         <p>
             Every memory begins with a single page.
-            Your mood history will bloom as you continue
-            your journaling journey.
+            Your mood history is waiting for its first story.
         </p>
 
         <a href="/entries/new" class="write-btn">
-
             🕮 Write
-
         </a>
 
     </div>
