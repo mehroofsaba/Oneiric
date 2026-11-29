@@ -9,7 +9,7 @@
         if (t && t !== 'default') document.documentElement.setAttribute('data-theme', t);
     })();
     </script>
-    <title>Oneiric — Mood History</title>
+    <title>Oneiric - Mood History</title>
     <style>
         :root {
             --bg: #0d0d0d;
@@ -100,14 +100,44 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Georgia', serif;
-            min-height: 100vh;
-            padding: 60px 40px;
-            transition: background-color 0.4s ease, color 0.4s ease;
-        }
+      body{
+
+    position:relative;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    padding:60px 40px;
+
+    color:var(--text);
+
+    font-family:Georgia,serif;
+
+    background:
+        radial-gradient(circle at 20% 25%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.18),
+            transparent 22%),
+
+        radial-gradient(circle at 80% 20%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.22),
+            transparent 26%),
+
+        radial-gradient(circle at 50% 75%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.16),
+            transparent 30%),
+
+        radial-gradient(circle at 10% 90%,
+            rgba(var(--cloud-r),var(--cloud-g),var(--cloud-b),.18),
+            transparent 25%),
+
+        linear-gradient(
+            to bottom,
+            var(--bg-secondary),
+            var(--bg)
+        );
+
+}
 
         .header {
             display: flex;
@@ -171,10 +201,8 @@
             transform: translateY(-1px); 
             box-shadow: 0 4px 16px var(--accent-glow); 
         }
-        .content-wrap { max-width: 800px; margin: 0 auto; }
-
+        
 /* ---------- Dream Empty State ---------- */
-
 .empty{
     position:relative;
     overflow:hidden;
