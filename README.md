@@ -85,11 +85,11 @@ CREATE DATABASE oneiric;
 
 The application uses environment variables for its database configuration:
 
-- `MYSQLHOST` — MySQL host
-- `MYSQLPORT` — MySQL port
-- `MYSQLDATABASE` — Database name
-- `MYSQLUSER` — MySQL username
-- `MYSQLPASSWORD` — MySQL password
+- `MYSQLHOST` - MySQL host
+- `MYSQLPORT` - MySQL port
+- `MYSQLDATABASE` - Database name
+- `MYSQLUSER` - MySQL username
+- `MYSQLPASSWORD` - MySQL password
 
 Configure these variables with your local MySQL credentials before starting the application.
 
