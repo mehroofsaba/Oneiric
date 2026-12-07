@@ -610,6 +610,40 @@
             touch-action: manipulation;
         }
 
+        
+/* Accessible keyboard focus for Oneiric theme swatches */
+.theme-option:focus {
+    outline: none;
+}
+
+.theme-option:focus-visible {
+    outline: 2px solid #d8c9f0;
+    outline-offset: 4px;
+    box-shadow:
+        0 0 0 6px rgba(216, 201, 240, 0.12),
+        0 0 14px rgba(216, 201, 240, 0.25);
+
+    transform: scale(1.08);
+    transition:
+        outline-offset 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Keep focus visible when using keyboard navigation */
+.theme-option:focus-visible {
+    position: relative;
+    z-index: 2;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .theme-option:focus-visible {
+        transition: none;
+    }
+}
+
+
         .theme-option[data-theme="default"] { background: linear-gradient(135deg, #0d0d0d, #c9a96e); }
         .theme-option[data-theme="sakura"] { background: linear-gradient(135deg, #fdf6f0, #e8829a); }
         .theme-option[data-theme="abyss"] { background: linear-gradient(135deg, #050d1a, #3a5f9e); }
@@ -1329,11 +1363,25 @@
                 document.documentElement.setAttribute('data-theme', theme);
             }
             localStorage.setItem('oneiric-theme', theme);
+              updateThemePickerState(theme);
             document.querySelectorAll('.theme-option').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.theme === theme);
             });
             drawScene();
         }
+
+function updateThemePickerState(selectedTheme) {
+    document.querySelectorAll('.theme-option[data-theme]')
+        .forEach(button => {
+            const isSelected =
+                button.dataset.theme === selectedTheme;
+
+            button.setAttribute(
+                'aria-pressed',
+                String(isSelected)
+            );
+        });
+}
 
         function toggleThemePicker() {
             document.getElementById('themePanel').classList.toggle('open');
