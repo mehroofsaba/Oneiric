@@ -93,7 +93,40 @@
             --cloud-r: 200; --cloud-g: 200; --cloud-b: 200;
             --star-color: #ffffff;
         }
+        [data-theme="cloudberry"] {
+            /* Backgrounds */
+            --bg: #F5ECFA;
+            --bg-secondary: #EDE0F5;
+            --bg-tertiary: #E2CFF0;
 
+            /* Typography */
+            --text: #423354;
+            --text-muted: #806B96;
+            --text-subtle: #AA96BC;
+
+            /* Accent */
+            --accent: #A96BCB;
+            --accent-hover: #8950AD;
+            --accent-dim: rgba(169, 107, 203, 0.12);
+            --accent-glow: rgba(169, 107, 203, 0.28);
+
+            /* Borders */
+            --border: #D9C3E8;
+            --border-accent: rgba(169, 107, 203, 0.38);
+
+            /* Lavender cloud lighting */
+            --cloud-r: 180;
+            --cloud-g: 123;
+            --cloud-b: 213;
+
+            /* Blush-pink cloud lighting */
+            --cloud2-r: 244;
+            --cloud2-g: 185;
+            --cloud2-b: 217;
+
+            /* Celestial details */
+            --star-color: #D99BDD;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         html, body {
@@ -649,7 +682,14 @@
         .theme-option[data-theme="abyss"] { background: linear-gradient(135deg, #050d1a, #3a5f9e); }
         .theme-option[data-theme="sage"] { background: linear-gradient(135deg, #f6dfd7, #7c5c74); }
         .theme-option[data-theme="noir"] { background: linear-gradient(135deg, #000000, #ffffff); }
-
+        .theme-option[data-theme="cloudberry"] {
+    background: linear-gradient(
+        135deg,
+        #B47BD5 0%,
+        #E9C9F1 48%,
+        #F4B9D9 100%
+    );
+}
         .theme-option:hover { transform: scale(1.15); }
         .theme-option.active { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-dim); }
 
@@ -919,11 +959,67 @@
     <div class="theme-panel" id="themePanel">
         <p class="label">Theme</p>
         <div class="theme-options">
-            <button class="theme-option" data-theme="default" onclick="setTheme('default')" title="Oneiric"></button>
-            <button class="theme-option" data-theme="sakura" onclick="setTheme('sakura')" title="Sakura"></button>
-            <button class="theme-option" data-theme="abyss" onclick="setTheme('abyss')" title="Abyss"></button>
-            <button class="theme-option" data-theme="sage" onclick="setTheme('sage')" title="Sage"></button>
-            <button class="theme-option" data-theme="noir" onclick="setTheme('noir')" title="Noir"></button>
+            
+<button
+    type="button"
+    class="theme-option"
+    data-theme="default"
+    onclick="setTheme('default')"
+    title="Default"
+    aria-label="Default theme"
+    aria-pressed="false">
+</button>
+
+<button
+    type="button"
+    class="theme-option"
+    data-theme="sakura"
+    onclick="setTheme('sakura')"
+    title="Sakura"
+    aria-label="Sakura theme"
+    aria-pressed="false">
+</button>
+
+<button
+    type="button"
+    class="theme-option"
+    data-theme="abyss"
+    onclick="setTheme('abyss')"
+    title="Abyss"
+    aria-label="Abyss theme"
+    aria-pressed="false">
+</button>
+
+<button
+    type="button"
+    class="theme-option"
+    data-theme="sage"
+    onclick="setTheme('sage')"
+    title="Sage"
+    aria-label="Sage theme"
+    aria-pressed="false">
+</button>
+
+<button
+    type="button"
+    class="theme-option"
+    data-theme="noir"
+    onclick="setTheme('noir')"
+    title="Noir"
+    aria-label="Noir theme"
+    aria-pressed="false">
+</button>
+
+<button
+    type="button"
+    class="theme-option"
+    data-theme="cloudberry"
+    onclick="setTheme('cloudberry')"
+    title="Cloudberry"
+    aria-label="Cloudberry theme"
+    aria-pressed="false">
+</button>
+
         </div>
     </div>
 
